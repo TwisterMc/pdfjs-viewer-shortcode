@@ -19,9 +19,9 @@ WP_TESTS_DIR="/tmp/wordpress-tests-lib"
 
 download() {
   if command -v curl >/dev/null 2>&1; then
-    curl -sS "$1" -o "$2"
+    curl --fail --location --show-error --silent --retry 3 "$1" --output "$2"
   elif command -v wget >/dev/null 2>&1; then
-    wget -nv -O "$2" "$1"
+    wget --tries=3 -nv -O "$2" "$1"
   else
     echo "Error: neither curl nor wget is available"
     exit 1
@@ -36,11 +36,21 @@ if [[ ! -d "$WP_CORE_DIR" ]]; then
   mkdir -p "$WP_CORE_DIR"
 fi
 
-if [[ ! -f "$WP_TESTS_DIR/includes/functions.php" ]]; then
+if [[ ! -f "$WP_TESTS_DIR/includes/functions.php" || ! -f "$WP_TESTS_DIR/includes/bootstrap.php" ]]; then
   echo "Downloading WordPress test library..."
-  mkdir -p "$WP_TESTS_DIR/includes"
-  download "https://develop.svn.wordpress.org/trunk/tests/phpunit/includes/functions.php" "$WP_TESTS_DIR/includes/functions.php"
-  download "https://develop.svn.wordpress.org/trunk/tests/phpunit/includes/bootstrap.php" "$WP_TESTS_DIR/includes/bootstrap.php"
+  if command -v svn >/dev/null 2>&1; then
+    svn export --force "https://develop.svn.wordpress.org/trunk/tests/phpunit/" "$WP_TESTS_DIR"
+  else
+    mkdir -p "$WP_TESTS_DIR/includes"
+    mkdir -p "$WP_TESTS_DIR/data"
+    download "https://develop.svn.wordpress.org/trunk/tests/phpunit/includes/functions.php" "$WP_TESTS_DIR/includes/functions.php"
+    download "https://develop.svn.wordpress.org/trunk/tests/phpunit/includes/bootstrap.php" "$WP_TESTS_DIR/includes/bootstrap.php"
+  fi
+fi
+
+if [[ ! -f "$WP_TESTS_DIR/includes/functions.php" || ! -f "$WP_TESTS_DIR/includes/bootstrap.php" ]]; then
+  echo "Error: WordPress test library download is incomplete." >&2
+  exit 1
 fi
 
 if [[ ! -f "$WP_TESTS_DIR/wp-tests-config.php" ]]; then
@@ -60,6 +70,7 @@ define( 'WP_TESTS_EMAIL', 'admin@example.org' );
 define( 'WP_TESTS_TITLE', 'Test Blog' );
 define( 'WP_PHP_BINARY', 'php' );
 define( 'WPLANG', '' );
+\$table_prefix = 'wptests_';
 
 // Use source checkout if available
 if ( file_exists( '/tmp/wordpress/src/' ) ) {
