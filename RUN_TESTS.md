@@ -27,7 +27,8 @@ pass/fail status even in shells where PHPUnit produces no stdout.
 ## WordPress Integration Setup
 
 The integration suite uses `WP_UnitTestCase` and loads the plugin inside a real WordPress
-test runtime.
+test runtime. Use a dedicated test database: WordPress deletes tables with the `wptests_`
+prefix during the tests.
 
 1. Ensure MySQL is available.
 2. Install WordPress test libraries and core:
@@ -36,7 +37,12 @@ test runtime.
 bash ./scripts/install-wp-tests.sh wordpress_test root root 127.0.0.1
 ```
 
-3. Export test library path (defaults to `/tmp/wordpress-tests-lib` if omitted):
+The installer downloads the complete test library matching the installed WordPress
+version and reuses an existing `wp-tests-config.php` without changing its credentials.
+Set `WP_CORE_DIR` and `WP_TESTS_DIR` before running the installer to use separate paths.
+If an older generated config loads `wp-settings.php`, remove that `require` before rerunning.
+
+3. Export the same test library path (defaults to `/tmp/wordpress-tests-lib` if omitted):
 
 ```bash
 export WP_TESTS_DIR=/tmp/wordpress-tests-lib

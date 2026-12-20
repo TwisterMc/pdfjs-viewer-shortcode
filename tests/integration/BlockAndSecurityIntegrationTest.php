@@ -13,8 +13,6 @@ class BlockAndSecurityIntegrationTest extends WP_UnitTestCase {
 	}
 
 	public function test_gutenberg_block_renders_iframe_with_toggle_flags() {
-		do_action( 'init' );
-
 		$attachment_id = self::factory()->attachment->create_object(
 			'block-integration.pdf',
 			0,
@@ -55,7 +53,6 @@ class BlockAndSecurityIntegrationTest extends WP_UnitTestCase {
 	}
 
 	public function test_whitelisted_external_domain_routes_block_through_proxy() {
-		do_action( 'init' );
 		update_option( 'pdfjs_allow_external_domains', 'on' );
 		update_option( 'pdfjs_allowed_domains', "cdn.example.com\nassets.example.org" );
 
