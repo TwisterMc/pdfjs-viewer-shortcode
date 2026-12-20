@@ -14,7 +14,8 @@
 
 				if (
 					typeof scriptURL === 'string' &&
-					scriptURL.indexOf( 'pdf.worker.js' ) !== -1
+					( scriptURL.indexOf( 'pdf.worker.js' ) !== -1 ||
+						scriptURL.indexOf( 'pdf.renderer.mjs' ) !== -1 )
 				) {
 					var hasVersion = scriptURL.indexOf( 'v=' ) !== -1;
 					if ( ! hasVersion && assetVersion ) {

@@ -87,13 +87,14 @@ When upgrading the vendored `pdfjs/` directory from Mozilla's legacy build:
 2. Run:
 
 ```bash
-npm run update:pdfjs -- update/pdfjs-5.5.207-legacy-dist
+npm run update:pdfjs -- update/pdfjs-6.5.438-legacy-dist
 ```
 
 This command will:
 
 - Sync `build/` and `web/` into this repo's `pdfjs/` folder.
 - Mirror key `.mjs` files to `.js` equivalents (`pdf`, `pdf.worker`, `pdf.sandbox`, `viewer`, `debugger`) so classic browser loading paths continue to work.
+- Keep `pdf.renderer.mjs` as an ES module; PDF.js uses it as an optional renderer worker.
 - Keep the `.mjs` files alongside the `.js` files.
 
 The sync does not delete files that are not present in the source package, so the custom `web/viewer.php` and `web/viewer-customizations.js` should remain. The upstream `web/viewer.html` is replaced, then the update script automatically reapplies the repository's Content Security Policy meta tag. Keep `viewer.php` loading the customization script externally; do not move its code back inline, because the viewer's CSP blocks inline scripts.
