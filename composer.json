@@ -6,6 +6,11 @@
 		"phpunit/phpunit": "^9.6",
 		"brain/monkey": "^2.6"
 	},
+	"config": {
+		"platform": {
+			"php": "8.1.0"
+		}
+	},
 	"scripts": {
 		"test": "bash ./scripts/test-php.sh",
 		"test:coverage": "vendor/bin/phpunit --configuration phpunit.xml.dist --coverage-text --testdox --colors=always",
