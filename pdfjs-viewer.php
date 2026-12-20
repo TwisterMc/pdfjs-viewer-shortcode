@@ -3,7 +3,7 @@
 Plugin Name: PDFjs Viewer - Embed PDFs
 Plugin URI: https://github.com/TwisterMc/pdfjs-viewer-shortcode
 Description: Embed PDFs with the gorgeous PDF.js viewer
-Version: 3.2.0
+Version: 3.3.0
 Requires PHP: 8.1
 Author: <a href="https://www.twistermc.com/">Thomas McMahon</a>, <a href="https://byterevel.com/">Ben Lawson</a> | <a href="https://ko-fi.com/twistermc">Support this plugin</a>
 Contributors: FalconerWeb, twistermc

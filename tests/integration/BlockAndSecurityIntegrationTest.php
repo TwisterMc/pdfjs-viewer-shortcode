@@ -12,6 +12,13 @@ class BlockAndSecurityIntegrationTest extends WP_UnitTestCase {
 		delete_option( 'pdfjs_custom_page' );
 	}
 
+	public function test_gutenberg_block_registers_api_version_3() {
+		$block = WP_Block_Type_Registry::get_instance()->get_registered( 'pdfjsblock/pdfjs-embed' );
+
+		$this->assertNotNull( $block );
+		$this->assertSame( 3, $block->api_version );
+	}
+
 	public function test_gutenberg_block_renders_iframe_with_toggle_flags() {
 		$attachment_id = self::factory()->attachment->create_object(
 			'block-integration.pdf',

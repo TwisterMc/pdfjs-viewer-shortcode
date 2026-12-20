@@ -140,6 +140,7 @@ function pdfjs_register_gutenberg_card_block() {
 	}
 
 	$block_args = array(
+		'api_version'      => 3,
 		'editor_script'    => $script_handle,
 		'render_callback'  => 'pdfjs_block_render',
 	);

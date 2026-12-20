@@ -29,13 +29,14 @@ npm run start
 
 ## Available Commands
 
-| Command            | Description                        |
-| ------------------ | ---------------------------------- |
-| `npm run build`    | Build production assets            |
-| `npm run start`    | Watch & rebuild during development |
-| `npm run lint:js`  | Lint JavaScript files              |
-| `npm run lint:css` | Lint CSS/SCSS                      |
-| `npm run format`   | Format code with Prettier          |
+| Command              | Description                         |
+| -------------------- | ----------------------------------- |
+| `npm run build`      | Build production assets             |
+| `npm run start`      | Watch & rebuild during development  |
+| `npm run test:block` | Test built Gutenberg block behavior |
+| `npm run lint:js`    | Lint JavaScript files               |
+| `npm run lint:css`   | Lint CSS/SCSS                       |
+| `npm run format`     | Format code with Prettier           |
 
 ## File Structure
 
@@ -66,6 +67,7 @@ readme.md   # User-focused documentation
 ## Development Tips
 
 - Avoid editing anything inside `blocks/build/`; it is generated.
+- Rebuild before running `npm run test:block`; it tests the generated block bundle.
 - Use `attachment_id` when possible instead of raw `url` for security.
 - Keep changes atomic; avoid patching built bundles manually.
 - Run `npm run build` before committing to ensure assets are current.

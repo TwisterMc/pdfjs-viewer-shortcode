@@ -2,8 +2,8 @@
 
 - Contributors: twistermc, FalconerWeb
 - Tags: pdf, pdfjs, viewer, embed, mozilla
-- Requires at least: 5.0
-- Tested up to: 7.0
+- Requires at least: 6.3
+- Tested up to: 7.2
 - Stable tag: 3.2.0
 - License: GPLv2 or later
 - License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -74,7 +74,15 @@ PDF.js (included in this plugin) is developed by Mozilla and licensed under the 
 
 ## Changelog
 
+## 3.3.0
+
+- Updated to PDF.js 6.5.438
+- Bumped minimum PHP requirement to 8.1
+- Migrated the block to API v3
+- Bumped minimum WordPress requirement to 6.3 as that's what the API v3 requires.
+
 ## 3.2.0
+
 - Updated PDFjs to PDF.js 6.4.299
 - Security: hardened the PDF proxy against server-side request forgery (SSRF)
 

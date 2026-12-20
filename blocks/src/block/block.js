@@ -5,6 +5,7 @@ import './style.scss';
 
 const { registerBlockType } = wp.blocks;
 const { MediaUpload, InspectorControls } = wp.blockEditor;
+const useBlockProps = wp.blockEditor.useBlockProps || ( ( props ) => props );
 
 const {
 	Button,
@@ -25,6 +26,7 @@ const ALLOWED_MEDIA_TYPES = [ 'application/pdf' ];
 const pdfjsOpts = window.pdfjs_options || {};
 
 registerBlockType( 'pdfjsblock/pdfjs-embed', {
+	apiVersion: 3,
 	title: __( 'Embed PDF.js Viewer', 'pdfjs-viewer-shortcode' ),
 	icon: 'media-document',
 	category: 'common',
@@ -85,7 +87,8 @@ registerBlockType( 'pdfjsblock/pdfjs-embed', {
 	},
 	keywords: [ __( 'PDF Selector', 'pdfjs-viewer-shortcode' ) ],
 
-	edit( props ) {
+	edit: function Edit( props ) {
+		const blockProps = useBlockProps( { className: 'pdfjs-wrapper' } );
 		const onFileSelect = ( img ) => {
 			props.setAttributes( {
 				imageURL: img.url,
@@ -404,7 +407,7 @@ registerBlockType( 'pdfjsblock/pdfjs-embed', {
 					/>
 				</PanelBody>
 			</InspectorControls>,
-			<div className="pdfjs-wrapper" key="i2">
+			<div key="i2" { ...blockProps }>
 				<div className="pdfjs-header">
 					<strong>
 						{ __( 'PDF.js Embed', 'pdfjs-viewer-shortcode' ) }
@@ -513,9 +516,12 @@ registerBlockType( 'pdfjsblock/pdfjs-embed', {
 		const effectiveID = props.attributes.externalURL
 			? ''
 			: props.attributes.imgID;
+		const blockProps = useBlockProps.save
+			? useBlockProps.save( { className: 'pdfjs-wrapper' } )
+			: { className: 'pdfjs-wrapper' };
 
 		return (
-			<div className="pdfjs-wrapper">
+			<div { ...blockProps }>
 				{ `[pdfjs-viewer attachment_id=${ effectiveID } url=${ effectiveURL } viewer_width=${
 					props.attributes.viewerWidth !== undefined
 						? props.attributes.viewerWidth

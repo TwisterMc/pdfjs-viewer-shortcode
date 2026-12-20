@@ -2,5 +2,5 @@
 	'dependencies' => array(
 		'react-jsx-runtime'
 	),
-	'version' => '4cb88227e60b607c004d'
+	'version' => 'a24749cedd022cdd3e80'
 );

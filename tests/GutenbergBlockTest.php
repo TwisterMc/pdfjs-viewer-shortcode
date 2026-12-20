@@ -33,7 +33,11 @@ final class GutenbergBlockTest extends TestCase {
         Functions\when('wp_register_script')->alias(function(){ return true; });
         $localized = null;
         Functions\when('wp_localize_script')->alias(function($handle,$object_name,$l10n) use (&$localized){ $localized = $l10n; return true; });
-        Functions\when('register_block_type')->alias(function(){ return true; });
+        $block_registration = null;
+        Functions\when('register_block_type')->alias(function($name, $args) use (&$block_registration) {
+            $block_registration = array($name, $args);
+            return true;
+        });
         Functions\when('function_exists')->alias(function($fn){ return $fn === 'register_block_type'; });
 
         pdfjs_register_gutenberg_card_block();
@@ -41,6 +45,8 @@ final class GutenbergBlockTest extends TestCase {
         $this->assertIsArray($localized, 'wp_localize_script should receive options array');
         $this->assertArrayHasKey('pdfjs_viewer_url', $localized);
         $this->assertEquals('https://example.com/wp-content/plugins/pdfjs-viewer-shortcode/pdfjs/web/viewer.php', $localized['pdfjs_viewer_url']);
+        $this->assertSame('pdfjsblock/pdfjs-embed', $block_registration[0]);
+        $this->assertSame(3, $block_registration[1]['api_version']);
     }
 
     public function test_block_render_maps_attributes_to_render_args() {
