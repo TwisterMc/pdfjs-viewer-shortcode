@@ -83,6 +83,23 @@ require_once ABSPATH . 'wp-settings.php';
 PHP
 fi
 
+WP_TESTS_CONFIG="$WP_TESTS_DIR/wp-tests-config.php" php <<'PHP'
+<?php
+$path = getenv( 'WP_TESTS_CONFIG' );
+$config = file_get_contents( $path );
+if ( false === $config ) {
+	exit( 1 );
+}
+if ( false === strpos( $config, 'table_prefix' ) ) {
+	$config = str_replace(
+		"define( 'WPLANG', '' );",
+		"define( 'WPLANG', '' );\n\$table_prefix = 'wptests_';",
+		$config
+	);
+	file_put_contents( $path, $config );
+}
+PHP
+
 if [[ ! -f "$WP_CORE_DIR/wp-load.php" && ! -f "$WP_CORE_DIR/src/wp-load.php" ]]; then
   echo "Downloading WordPress core (${WP_VERSION})..."
   if [[ "$WP_VERSION" == "latest" ]]; then

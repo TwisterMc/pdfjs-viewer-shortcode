@@ -9,6 +9,8 @@ if ( ! $_tests_dir ) {
 	$_tests_dir = '/tmp/wordpress-tests-lib';
 }
 
+define( 'WP_TESTS_PHPUNIT_POLYFILLS_PATH', dirname( __DIR__, 2 ) . '/vendor/yoast/phpunit-polyfills' );
+
 if ( ! file_exists( $_tests_dir . '/includes/functions.php' ) ) {
 	fwrite( STDERR, "Missing WordPress test library. Set WP_TESTS_DIR or run scripts/install-wp-tests.sh.\n" );
 	exit( 1 );
